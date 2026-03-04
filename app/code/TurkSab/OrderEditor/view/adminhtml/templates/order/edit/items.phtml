@@ -1,0 +1,77 @@
+<?php
+/**
+ * TurkSab OrderEditor - Order Items Edit Template
+ *
+ * @var \TurkSab\OrderEditor\Block\Adminhtml\Order\Edit\Tab\Items $block
+ */
+?>
+<?php $order = $block->getOrder(); ?>
+<?php $items = $block->getItems(); ?>
+<div class="turksab-ordereditor-items" id="turksab_ordereditor_items">
+    <div class="admin__page-section">
+        <div class="admin__page-section-title">
+            <span class="title"><?= $block->escapeHtml(__('Order Items')) ?></span>
+        </div>
+        <div class="admin__page-section-content">
+            <?php if (empty($items)): ?>
+                <p class="empty-text"><?= $block->escapeHtml(__('No items found in this order.')) ?></p>
+            <?php else: ?>
+                <table class="data-table admin__table-primary turksab-ordereditor-items-table">
+                    <thead>
+                        <tr>
+                            <th><?= $block->escapeHtml(__('Product')) ?></th>
+                            <th><?= $block->escapeHtml(__('SKU')) ?></th>
+                            <th class="col-price"><?= $block->escapeHtml(__('Price')) ?></th>
+                            <th class="col-qty"><?= $block->escapeHtml(__('Qty')) ?></th>
+                            <th class="col-subtotal"><?= $block->escapeHtml(__('Subtotal')) ?></th>
+                            <th class="col-tax"><?= $block->escapeHtml(__('Tax')) ?></th>
+                            <th class="col-rowtotal"><?= $block->escapeHtml(__('Row Total')) ?></th>
+                            <th class="col-actions"><?= $block->escapeHtml(__('Actions')) ?></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($items as $item): ?>
+                            <tr class="turksab-ordereditor-item-row" data-item-id="<?= (int) $item->getItemId() ?>">
+                                <td>
+                                    <span class="item-name"><?= $block->escapeHtml($item->getName()) ?></span>
+                                </td>
+                                <td>
+                                    <span class="item-sku"><?= $block->escapeHtml($item->getSku()) ?></span>
+                                </td>
+                                <td class="col-price">
+                                    <input type="text"
+                                           name="items[<?= (int) $item->getItemId() ?>][price]"
+                                           value="<?= $block->escapeHtmlAttr(number_format((float) $item->getPrice(), 2, '.', '')) ?>"
+                                           class="admin__control-text turksab-ordereditor-price-input" />
+                                </td>
+                                <td class="col-qty">
+                                    <input type="text"
+                                           name="items[<?= (int) $item->getItemId() ?>][qty]"
+                                           value="<?= $block->escapeHtmlAttr(number_format((float) $item->getQtyOrdered(), 0)) ?>"
+                                           class="admin__control-text turksab-ordereditor-qty-input" />
+                                </td>
+                                <td class="col-subtotal">
+                                    <span><?= /* @noEscape */ $block->formatPrice((float) $item->getRowTotal()) ?></span>
+                                </td>
+                                <td class="col-tax">
+                                    <span><?= /* @noEscape */ $block->formatPrice((float) $item->getTaxAmount()) ?></span>
+                                </td>
+                                <td class="col-rowtotal">
+                                    <span><?= /* @noEscape */ $block->formatPrice((float) $item->getRowTotalInclTax()) ?></span>
+                                </td>
+                                <td class="col-actions">
+                                    <button type="button"
+                                            class="action-default scalable turksab-ordereditor-remove-item"
+                                            data-item-id="<?= (int) $item->getItemId() ?>"
+                                            title="<?= $block->escapeHtmlAttr(__('Remove Item')) ?>">
+                                        <span><?= $block->escapeHtml(__('Remove')) ?></span>
+                                    </button>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            <?php endif; ?>
+        </div>
+    </div>
+</div>
