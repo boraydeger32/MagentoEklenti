@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+/**
+ * TurkSab OrderEditor - Edit Form UI Component
+ */
+-->
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">turksab_ordereditor_edit_form.turksab_ordereditor_edit_form_data_source</item>
+        </item>
+        <item name="label" xsi:type="string" translate="true">Edit Order</item>
+        <item name="template" xsi:type="string">templates/form/collapsible</item>
+    </argument>
+
+    <settings>
+        <namespace>turksab_ordereditor_edit_form</namespace>
+        <dataScope>data</dataScope>
+        <deps>
+            <dep>turksab_ordereditor_edit_form.turksab_ordereditor_edit_form_data_source</dep>
+        </deps>
+        <buttons>
+            <button name="back">
+                <url path="sales/order/view"/>
+                <class>back</class>
+                <label translate="true">Back</label>
+            </button>
+            <button name="save" class="TurkSab\OrderEditor\Block\Adminhtml\Order\Edit\SaveButton"/>
+        </buttons>
+    </settings>
+
+    <dataSource name="turksab_ordereditor_edit_form_data_source">
+        <argument name="data" xsi:type="array">
+            <item name="js_config" xsi:type="array">
+                <item name="component" xsi:type="string">Magento_Ui/js/form/provider</item>
+            </item>
+        </argument>
+        <settings>
+            <submitUrl path="turksab_ordereditor/order/save"/>
+        </settings>
+        <dataProvider class="TurkSab\OrderEditor\Ui\Component\DataProvider\EditFormDataProvider"
+                      name="turksab_ordereditor_edit_form_data_source">
+            <settings>
+                <requestFieldName>order_id</requestFieldName>
+                <primaryFieldName>entity_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+
+    <!-- Address Fieldset -->
+    <fieldset name="address" sortOrder="10">
+        <settings>
+            <collapsible>true</collapsible>
+            <label translate="true">Address Information</label>
+        </settings>
+
+        <field name="billing_firstname" formElement="input" sortOrder="10">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Billing First Name</label>
+                <dataScope>billing_address.firstname</dataScope>
+            </settings>
+        </field>
+        <field name="billing_lastname" formElement="input" sortOrder="20">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Billing Last Name</label>
+                <dataScope>billing_address.lastname</dataScope>
+            </settings>
+        </field>
+        <field name="billing_street" formElement="input" sortOrder="30">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Billing Street</label>
+                <dataScope>billing_address.street</dataScope>
+            </settings>
+        </field>
+        <field name="billing_city" formElement="input" sortOrder="40">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Billing City</label>
+                <dataScope>billing_address.city</dataScope>
+            </settings>
+        </field>
+        <field name="billing_postcode" formElement="input" sortOrder="50">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Billing Zip/Postal Code</label>
+                <dataScope>billing_address.postcode</dataScope>
+            </settings>
+        </field>
+        <field name="billing_telephone" formElement="input" sortOrder="60">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Billing Telephone</label>
+                <dataScope>billing_address.telephone</dataScope>
+            </settings>
+        </field>
+
+        <field name="shipping_firstname" formElement="input" sortOrder="110">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Shipping First Name</label>
+                <dataScope>shipping_address.firstname</dataScope>
+            </settings>
+        </field>
+        <field name="shipping_lastname" formElement="input" sortOrder="120">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Shipping Last Name</label>
+                <dataScope>shipping_address.lastname</dataScope>
+            </settings>
+        </field>
+        <field name="shipping_street" formElement="input" sortOrder="130">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Shipping Street</label>
+                <dataScope>shipping_address.street</dataScope>
+            </settings>
+        </field>
+        <field name="shipping_city" formElement="input" sortOrder="140">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Shipping City</label>
+                <dataScope>shipping_address.city</dataScope>
+            </settings>
+        </field>
+        <field name="shipping_postcode" formElement="input" sortOrder="150">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Shipping Zip/Postal Code</label>
+                <dataScope>shipping_address.postcode</dataScope>
+            </settings>
+        </field>
+        <field name="shipping_telephone" formElement="input" sortOrder="160">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Shipping Telephone</label>
+                <dataScope>shipping_address.telephone</dataScope>
+            </settings>
+        </field>
+    </fieldset>
+
+    <!-- Customer Info Fieldset -->
+    <fieldset name="customer_info" sortOrder="20">
+        <settings>
+            <collapsible>true</collapsible>
+            <label translate="true">Customer Information</label>
+        </settings>
+
+        <field name="customer_email" formElement="email" sortOrder="10">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Customer Email</label>
+                <dataScope>customer_email</dataScope>
+                <validation>
+                    <rule name="validate-email" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+        </field>
+        <field name="customer_firstname" formElement="input" sortOrder="20">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Customer First Name</label>
+                <dataScope>customer_firstname</dataScope>
+            </settings>
+        </field>
+        <field name="customer_lastname" formElement="input" sortOrder="30">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Customer Last Name</label>
+                <dataScope>customer_lastname</dataScope>
+            </settings>
+        </field>
+    </fieldset>
+
+    <!-- Shipping Method Fieldset -->
+    <fieldset name="shipping_method" sortOrder="30">
+        <settings>
+            <collapsible>true</collapsible>
+            <label translate="true">Shipping Method</label>
+        </settings>
+
+        <field name="shipping_method" formElement="select" sortOrder="10">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Shipping Method</label>
+                <dataScope>shipping_method</dataScope>
+            </settings>
+        </field>
+        <field name="shipping_amount" formElement="input" sortOrder="20">
+            <settings>
+                <dataType>price</dataType>
+                <label translate="true">Shipping Amount</label>
+                <dataScope>shipping_amount</dataScope>
+                <validation>
+                    <rule name="validate-number" xsi:type="boolean">true</rule>
+                    <rule name="validate-zero-or-greater" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+        </field>
+    </fieldset>
+
+    <!-- Coupon Fieldset -->
+    <fieldset name="coupon" sortOrder="40">
+        <settings>
+            <collapsible>true</collapsible>
+            <label translate="true">Coupon</label>
+        </settings>
+
+        <field name="coupon_code" formElement="input" sortOrder="10">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Coupon Code</label>
+                <dataScope>coupon_code</dataScope>
+            </settings>
+        </field>
+    </fieldset>
+</form>
