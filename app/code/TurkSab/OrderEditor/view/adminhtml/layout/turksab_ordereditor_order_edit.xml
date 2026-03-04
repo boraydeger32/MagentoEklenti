@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * TurkSab OrderEditor - Edit Order Layout
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="content">
+            <block class="TurkSab\OrderEditor\Block\Adminhtml\Order\Edit\Form"
+                   name="turksab_ordereditor_order_edit_form"
+                   template="TurkSab_OrderEditor::order/edit/form.phtml">
+                <block class="TurkSab\OrderEditor\Block\Adminhtml\Order\Edit\Tabs"
+                       name="turksab_ordereditor_order_edit_tabs"
+                       as="left">
+                    <action method="addTab">
+                        <argument name="name" xsi:type="string">address_tab</argument>
+                        <argument name="block" xsi:type="string">TurkSab\OrderEditor\Block\Adminhtml\Order\Edit\Tab\Address</argument>
+                    </action>
+                    <action method="addTab">
+                        <argument name="name" xsi:type="string">items_tab</argument>
+                        <argument name="block" xsi:type="string">TurkSab\OrderEditor\Block\Adminhtml\Order\Edit\Tab\Items</argument>
+                    </action>
+                    <action method="addTab">
+                        <argument name="name" xsi:type="string">shipping_tab</argument>
+                        <argument name="block" xsi:type="string">TurkSab\OrderEditor\Block\Adminhtml\Order\Edit\Tab\Shipping</argument>
+                    </action>
+                    <action method="addTab">
+                        <argument name="name" xsi:type="string">payment_tab</argument>
+                        <argument name="block" xsi:type="string">TurkSab\OrderEditor\Block\Adminhtml\Order\Edit\Tab\Payment</argument>
+                    </action>
+                    <action method="addTab">
+                        <argument name="name" xsi:type="string">customer_info_tab</argument>
+                        <argument name="block" xsi:type="string">TurkSab\OrderEditor\Block\Adminhtml\Order\Edit\Tab\CustomerInfo</argument>
+                    </action>
+                    <action method="addTab">
+                        <argument name="name" xsi:type="string">coupon_tab</argument>
+                        <argument name="block" xsi:type="string">TurkSab\OrderEditor\Block\Adminhtml\Order\Edit\Tab\Coupon</argument>
+                    </action>
+                </block>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

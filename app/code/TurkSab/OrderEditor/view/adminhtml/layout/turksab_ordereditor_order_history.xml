@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * TurkSab OrderEditor - Edit History Layout
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="content">
+            <block class="TurkSab\OrderEditor\Block\Adminhtml\Order\History\Grid"
+                   name="turksab_ordereditor_order_history_grid"
+                   template="TurkSab_OrderEditor::order/history/grid.phtml"/>
+        </referenceContainer>
+    </body>
+</page>
