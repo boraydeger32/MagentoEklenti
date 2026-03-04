@@ -1,0 +1,25 @@
+{
+    "name": "turksab/module-order-editor",
+    "description": "Advanced Order Editor for Magento 2 — edit orders in-place without cancellation",
+    "type": "magento2-module",
+    "license": "proprietary",
+    "version": "1.0.0",
+    "require": {
+        "php": "^8.2",
+        "magento/framework": "^103.0",
+        "magento/module-sales": "^103.0",
+        "magento/module-quote": "^101.2",
+        "magento/module-tax": "^100.4",
+        "magento/module-backend": "^102.0",
+        "magento/module-catalog": "^104.0",
+        "magento/module-customer": "^103.0"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "TurkSab\\OrderEditor\\": ""
+        }
+    }
+}
