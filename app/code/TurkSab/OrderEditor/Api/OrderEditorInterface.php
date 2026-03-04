@@ -71,4 +71,33 @@ interface OrderEditorInterface
      * @throws \Magento\Framework\Exception\LocalizedException
      */
     public function editCoupon(int $orderId, string $couponCode): bool;
+
+    /**
+     * Get edit history for an order
+     *
+     * @param int $orderId
+     * @return \TurkSab\OrderEditor\Api\Data\EditHistorySearchResultsInterface
+     * @throws \Magento\Framework\Exception\LocalizedException
+     */
+    public function getEditHistory(int $orderId): \TurkSab\OrderEditor\Api\Data\EditHistorySearchResultsInterface;
+
+    /**
+     * Preview changes before applying them to the order
+     *
+     * @param int $orderId
+     * @param mixed[] $changes
+     * @return mixed[]
+     * @throws \Magento\Framework\Exception\LocalizedException
+     */
+    public function previewChanges(int $orderId, array $changes): array;
+
+    /**
+     * Rollback order to a previous snapshot
+     *
+     * @param int $orderId
+     * @param int $historyId
+     * @return bool
+     * @throws \Magento\Framework\Exception\LocalizedException
+     */
+    public function rollback(int $orderId, int $historyId): bool;
 }
