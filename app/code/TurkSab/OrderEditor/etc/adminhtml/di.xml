@@ -4,6 +4,19 @@
 
     <!-- Admin-scoped DI configuration -->
 
+    <!-- Inject virtual logger into admin-scoped services -->
+    <type name="TurkSab\OrderEditor\Observer\OrderEditBeforeObserver">
+        <arguments>
+            <argument name="logger" xsi:type="object">TurkSab\OrderEditor\Logger\Logger</argument>
+        </arguments>
+    </type>
+
+    <type name="TurkSab\OrderEditor\Observer\OrderEditAfterObserver">
+        <arguments>
+            <argument name="logger" xsi:type="object">TurkSab\OrderEditor\Logger\Logger</argument>
+        </arguments>
+    </type>
+
     <!-- Order Grid Plugin — attach edit metadata to grid collection -->
     <type name="Magento\Sales\Model\ResourceModel\Order\Grid\Collection">
         <plugin name="turksab_ordereditor_order_grid"
