@@ -15,4 +15,11 @@
     <preference for="TurkSab\OrderEditor\Api\Data\EditHistorySearchResultsInterface"
                 type="Magento\Framework\Api\SearchResults"/>
 
+    <!-- Quote Cleanup Prevention Plugin (global scope — cron runs outside admin) -->
+    <type name="Magento\Sales\Cron\CleanExpiredQuotes">
+        <plugin name="turksab_ordereditor_quote_cleanup_prevent"
+                type="TurkSab\OrderEditor\Plugin\Quote\QuoteCleanupPreventPlugin"
+                sortOrder="10"/>
+    </type>
+
 </config>
