@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+
+    <!-- Service Contract Bindings -->
+    <preference for="TurkSab\OrderEditor\Api\OrderEditorInterface"
+                type="TurkSab\OrderEditor\Model\OrderEditor"/>
+
+    <preference for="TurkSab\OrderEditor\Api\EditHistoryRepositoryInterface"
+                type="TurkSab\OrderEditor\Model\EditHistoryRepository"/>
+
+    <preference for="TurkSab\OrderEditor\Api\Data\EditHistoryInterface"
+                type="TurkSab\OrderEditor\Model\EditHistory"/>
+
+    <preference for="TurkSab\OrderEditor\Api\Data\EditHistorySearchResultsInterface"
+                type="Magento\Framework\Api\SearchResults"/>
+
+</config>
