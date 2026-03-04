@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <turksab_ordereditor>
+            <general>
+                <enabled>1</enabled>
+                <allowed_statuses>pending,processing,holded</allowed_statuses>
+            </general>
+            <history>
+                <retention_days>365</retention_days>
+            </history>
+            <notification>
+                <enabled>0</enabled>
+                <template>turksab_ordereditor_notification_template</template>
+            </notification>
+        </turksab_ordereditor>
+    </default>
+</config>
