@@ -22,4 +22,11 @@
                 sortOrder="10"/>
     </type>
 
+    <!-- Order Repository Plugin — grid sync after save (global for API compatibility) -->
+    <type name="Magento\Sales\Api\OrderRepositoryInterface">
+        <plugin name="turksab_ordereditor_order_repository"
+                type="TurkSab\OrderEditor\Plugin\Sales\OrderRepositoryPlugin"
+                sortOrder="20"/>
+    </type>
+
 </config>

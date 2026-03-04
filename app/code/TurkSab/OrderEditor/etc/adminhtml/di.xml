@@ -3,6 +3,19 @@
         xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
 
     <!-- Admin-scoped DI configuration -->
-    <!-- Admin-specific plugins and type configurations will be added in Phase 4 -->
+
+    <!-- Order Grid Plugin — attach edit metadata to grid collection -->
+    <type name="Magento\Sales\Model\ResourceModel\Order\Grid\Collection">
+        <plugin name="turksab_ordereditor_order_grid"
+                type="TurkSab\OrderEditor\Plugin\Sales\OrderGridPlugin"
+                sortOrder="10"/>
+    </type>
+
+    <!-- Tax Calculation Plugin — hook into tax calc for edit context -->
+    <type name="Magento\Tax\Model\Calculation">
+        <plugin name="turksab_ordereditor_tax_calculation"
+                type="TurkSab\OrderEditor\Plugin\Tax\TaxCalculationPlugin"
+                sortOrder="10"/>
+    </type>
 
 </config>
