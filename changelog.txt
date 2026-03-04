@@ -1,0 +1,43 @@
+# Changelog
+
+All notable changes to TurkSab Order Editor for Magento 2 will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [1.0.0] - 2026-03-04
+
+### Added
+- Initial release of TurkSab Order Editor for Magento 2
+- Edit order items (add, remove, change quantity/price) without cancel-and-reorder
+- Edit billing and shipping addresses on existing orders
+- Change shipping method with automatic rate recalculation
+- Change payment method (offline methods)
+- Apply or remove coupon codes post-order
+- Edit customer information (name, email, customer group)
+- Automatic tax recalculation when order details change
+- Automatic shipping cost recalculation
+- Grand total recalculation with subtotal, tax, shipping, and discount
+- MSI (Multi-Source Inventory) reservation adjustments on quantity changes
+- Full edit history with before/after snapshots and diff view
+- One-click rollback to any previous order state
+- Preview changes before saving with side-by-side comparison
+- ACL-based permissions for granular access control
+- Admin configuration panel (Stores > Config > Sales > Order Editor)
+- Order status restrictions (configurable allowed statuses for editing)
+- "Edit Order" button on order view page
+- REST API endpoints for programmatic order editing
+- Edit history grid with admin UI listing
+- Order grid synchronization after edits
+- Cron job for automatic edit history cleanup
+- Internationalization support (en_US and tr_TR translations)
+- PHPCS (Magento2 standard), PHPStan (level 6), PHPMD compliance
+- Unit tests and integration tests with 80%+ coverage
+- Declarative database schema (no InstallSchema)
+- Magento 2.4.6+ and PHP 8.1+ compatibility
+
+### Security
+- CSRF protection via Magento form key validation
+- ACL resource-based permission checks on all controllers
+- Input validation and sanitization on all editor operations
+- Admin-only functionality with no frontend performance impact
