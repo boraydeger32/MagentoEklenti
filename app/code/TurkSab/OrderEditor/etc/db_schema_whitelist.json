@@ -1,0 +1,43 @@
+{
+    "turksab_order_edit_history": {
+        "column": {
+            "entity_id": true,
+            "order_id": true,
+            "increment_id": true,
+            "admin_user_id": true,
+            "admin_username": true,
+            "edit_type": true,
+            "before_snapshot": true,
+            "after_snapshot": true,
+            "changes_summary": true,
+            "is_rolled_back": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "TURKSAB_ORDER_EDIT_HISTORY_ORDER_ID_SALES_ORDER_ENTITY_ID": true
+        },
+        "index": {
+            "TURKSAB_ORDER_EDIT_HISTORY_ORDER_ID": true,
+            "TURKSAB_ORDER_EDIT_HISTORY_ADMIN_USER_ID": true,
+            "TURKSAB_ORDER_EDIT_HISTORY_CREATED_AT": true
+        }
+    },
+    "turksab_order_edit_quote_map": {
+        "column": {
+            "entity_id": true,
+            "order_id": true,
+            "quote_id": true,
+            "is_protected": true,
+            "created_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "TURKSAB_ORDER_EDIT_QUOTE_MAP_ORDER_ID": true
+        },
+        "index": {
+            "TURKSAB_ORDER_EDIT_QUOTE_MAP_QUOTE_ID": true
+        }
+    }
+}
