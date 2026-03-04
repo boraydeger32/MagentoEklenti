@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="turksab_ordereditor_before_edit">
+        <observer name="turksab_order_edit_before_observer"
+                  instance="TurkSab\OrderEditor\Observer\OrderEditBeforeObserver"/>
+    </event>
+    <event name="turksab_ordereditor_after_edit">
+        <observer name="turksab_order_edit_after_observer"
+                  instance="TurkSab\OrderEditor\Observer\OrderEditAfterObserver"/>
+    </event>
+</config>

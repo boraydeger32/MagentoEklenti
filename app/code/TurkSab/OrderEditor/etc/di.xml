@@ -1,0 +1,75 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+
+    <!-- Virtual Logger — dedicated log file for order editor operations -->
+    <virtualType name="TurkSab\OrderEditor\Logger\Handler"
+                 type="Magento\Framework\Logger\Handler\Base">
+        <arguments>
+            <argument name="fileName" xsi:type="string">/var/log/turksab_ordereditor.log</argument>
+        </arguments>
+    </virtualType>
+
+    <virtualType name="TurkSab\OrderEditor\Logger\Logger"
+                 type="Magento\Framework\Logger\Monolog">
+        <arguments>
+            <argument name="name" xsi:type="string">turksab_ordereditor</argument>
+            <argument name="handlers" xsi:type="array">
+                <item name="system" xsi:type="object">TurkSab\OrderEditor\Logger\Handler</item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <!-- Service Contract Bindings -->
+    <preference for="TurkSab\OrderEditor\Api\OrderEditorInterface"
+                type="TurkSab\OrderEditor\Model\OrderEditor"/>
+
+    <preference for="TurkSab\OrderEditor\Api\EditHistoryRepositoryInterface"
+                type="TurkSab\OrderEditor\Model\EditHistoryRepository"/>
+
+    <preference for="TurkSab\OrderEditor\Api\Data\EditHistoryInterface"
+                type="TurkSab\OrderEditor\Model\EditHistory"/>
+
+    <preference for="TurkSab\OrderEditor\Api\Data\EditHistorySearchResultsInterface"
+                type="Magento\Framework\Api\SearchResults"/>
+
+    <!-- Inject virtual logger into key services -->
+    <type name="TurkSab\OrderEditor\Model\OrderEditor">
+        <arguments>
+            <argument name="logger" xsi:type="object">TurkSab\OrderEditor\Logger\Logger</argument>
+        </arguments>
+    </type>
+
+    <type name="TurkSab\OrderEditor\Model\Calculator\TotalRecalculator">
+        <arguments>
+            <argument name="logger" xsi:type="object">TurkSab\OrderEditor\Logger\Logger</argument>
+        </arguments>
+    </type>
+
+    <type name="TurkSab\OrderEditor\Model\Inventory\ReservationManager">
+        <arguments>
+            <argument name="logger" xsi:type="object">TurkSab\OrderEditor\Logger\Logger</argument>
+        </arguments>
+    </type>
+
+    <type name="TurkSab\OrderEditor\Cron\CleanEditHistory">
+        <arguments>
+            <argument name="logger" xsi:type="object">TurkSab\OrderEditor\Logger\Logger</argument>
+        </arguments>
+    </type>
+
+    <!-- Quote Cleanup Prevention Plugin (global scope — cron runs outside admin) -->
+    <type name="Magento\Sales\Cron\CleanExpiredQuotes">
+        <plugin name="turksab_ordereditor_quote_cleanup_prevent"
+                type="TurkSab\OrderEditor\Plugin\Quote\QuoteCleanupPreventPlugin"
+                sortOrder="10"/>
+    </type>
+
+    <!-- Order Repository Plugin — grid sync after save (global for API compatibility) -->
+    <type name="Magento\Sales\Api\OrderRepositoryInterface">
+        <plugin name="turksab_ordereditor_order_repository"
+                type="TurkSab\OrderEditor\Plugin\Sales\OrderRepositoryPlugin"
+                sortOrder="20"/>
+    </type>
+
+</config>

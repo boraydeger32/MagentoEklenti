@@ -1,0 +1,82 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @copyright Copyright (c) TurkSab (https://turksab.com)
+ */
+-->
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Webapi:etc/webapi.xsd">
+
+    <!-- Edit order address -->
+    <route url="/V1/turksab-ordereditor/orders/:orderId/address" method="PUT">
+        <service class="TurkSab\OrderEditor\Api\OrderEditorInterface" method="editAddress"/>
+        <resources>
+            <resource ref="TurkSab_OrderEditor::edit_address"/>
+        </resources>
+    </route>
+
+    <!-- Edit order items -->
+    <route url="/V1/turksab-ordereditor/orders/:orderId/items" method="PUT">
+        <service class="TurkSab\OrderEditor\Api\OrderEditorInterface" method="editItems"/>
+        <resources>
+            <resource ref="TurkSab_OrderEditor::edit_items"/>
+        </resources>
+    </route>
+
+    <!-- Edit shipping method -->
+    <route url="/V1/turksab-ordereditor/orders/:orderId/shipping" method="PUT">
+        <service class="TurkSab\OrderEditor\Api\OrderEditorInterface" method="editShipping"/>
+        <resources>
+            <resource ref="TurkSab_OrderEditor::edit_shipping"/>
+        </resources>
+    </route>
+
+    <!-- Edit payment information -->
+    <route url="/V1/turksab-ordereditor/orders/:orderId/payment" method="PUT">
+        <service class="TurkSab\OrderEditor\Api\OrderEditorInterface" method="editPayment"/>
+        <resources>
+            <resource ref="TurkSab_OrderEditor::edit_payment"/>
+        </resources>
+    </route>
+
+    <!-- Edit customer information -->
+    <route url="/V1/turksab-ordereditor/orders/:orderId/customer" method="PUT">
+        <service class="TurkSab\OrderEditor\Api\OrderEditorInterface" method="editCustomerInfo"/>
+        <resources>
+            <resource ref="TurkSab_OrderEditor::edit_customer"/>
+        </resources>
+    </route>
+
+    <!-- Add/remove coupon -->
+    <route url="/V1/turksab-ordereditor/orders/:orderId/coupon" method="PUT">
+        <service class="TurkSab\OrderEditor\Api\OrderEditorInterface" method="editCoupon"/>
+        <resources>
+            <resource ref="TurkSab_OrderEditor::edit_coupon"/>
+        </resources>
+    </route>
+
+    <!-- Get edit history -->
+    <route url="/V1/turksab-ordereditor/orders/:orderId/history" method="GET">
+        <service class="TurkSab\OrderEditor\Api\OrderEditorInterface" method="getEditHistory"/>
+        <resources>
+            <resource ref="TurkSab_OrderEditor::view_history"/>
+        </resources>
+    </route>
+
+    <!-- Preview changes before applying -->
+    <route url="/V1/turksab-ordereditor/orders/:orderId/preview" method="POST">
+        <service class="TurkSab\OrderEditor\Api\OrderEditorInterface" method="previewChanges"/>
+        <resources>
+            <resource ref="TurkSab_OrderEditor::order_edit"/>
+        </resources>
+    </route>
+
+    <!-- Rollback order to a previous snapshot -->
+    <route url="/V1/turksab-ordereditor/orders/:orderId/rollback/:historyId" method="POST">
+        <service class="TurkSab\OrderEditor\Api\OrderEditorInterface" method="rollback"/>
+        <resources>
+            <resource ref="TurkSab_OrderEditor::rollback"/>
+        </resources>
+    </route>
+
+</routes>

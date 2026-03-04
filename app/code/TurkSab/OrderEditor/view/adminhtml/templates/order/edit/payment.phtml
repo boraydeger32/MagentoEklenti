@@ -1,0 +1,49 @@
+<?php
+/**
+ * TurkSab OrderEditor - Payment Edit Template
+ *
+ * @var \TurkSab\OrderEditor\Block\Adminhtml\Order\Edit\Tab\Payment $block
+ */
+?>
+<?php $order = $block->getOrder(); ?>
+<?php $currentMethod = $block->getCurrentPaymentMethod(); ?>
+<?php $availableMethods = $block->getAvailablePaymentMethods(); ?>
+<div class="turksab-ordereditor-payment" id="turksab_ordereditor_payment">
+    <div class="admin__page-section">
+        <div class="admin__page-section-title">
+            <span class="title"><?= $block->escapeHtml(__('Payment Information')) ?></span>
+        </div>
+        <div class="admin__page-section-content">
+            <fieldset class="admin__fieldset">
+                <div class="admin__field">
+                    <label class="admin__field-label">
+                        <span><?= $block->escapeHtml(__('Current Payment Method')) ?></span>
+                    </label>
+                    <div class="admin__field-control">
+                        <span class="admin__field-value">
+                            <?= $block->escapeHtml($block->getCurrentPaymentMethodTitle()) ?>
+                            (<?= $block->escapeHtml($currentMethod) ?>)
+                        </span>
+                    </div>
+                </div>
+                <div class="admin__field">
+                    <label class="admin__field-label" for="payment_method">
+                        <span><?= $block->escapeHtml(__('Change Payment Method')) ?></span>
+                    </label>
+                    <div class="admin__field-control">
+                        <select id="payment_method"
+                                name="payment[method]"
+                                class="admin__control-select">
+                            <?php foreach ($availableMethods as $code => $title): ?>
+                                <option value="<?= $block->escapeHtmlAttr($code) ?>"
+                                        <?php if ($code === $currentMethod): ?> selected="selected"<?php endif; ?>>
+                                    <?= $block->escapeHtml($title) ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</div>

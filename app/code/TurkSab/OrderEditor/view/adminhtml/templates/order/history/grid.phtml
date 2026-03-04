@@ -1,0 +1,53 @@
+<?php
+/**
+ * Edit history grid template
+ *
+ * @var \TurkSab\OrderEditor\Block\Adminhtml\Order\History\Grid $block
+ */
+?>
+<div class="order-editor-history-grid">
+    <div class="admin__page-section">
+        <div class="admin__page-section-title">
+            <span class="title"><?= $block->escapeHtml(__('Edit History')) ?></span>
+        </div>
+        <div class="admin__page-section-content">
+            <?php if ($block->hasHistoryItems()): ?>
+                <table class="data-table admin__table-primary" id="order_edit_history_grid">
+                    <thead>
+                        <tr>
+                            <th><?= $block->escapeHtml(__('ID')) ?></th>
+                            <th><?= $block->escapeHtml(__('Date')) ?></th>
+                            <th><?= $block->escapeHtml(__('Admin User')) ?></th>
+                            <th><?= $block->escapeHtml(__('Edit Type')) ?></th>
+                            <th><?= $block->escapeHtml(__('Actions')) ?></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($block->getHistoryItems() as $item): ?>
+                            <tr>
+                                <td><?= (int)$item->getId() ?></td>
+                                <td><?= $block->escapeHtml($block->formatDate($item->getCreatedAt())) ?></td>
+                                <td><?= $block->escapeHtml($item->getAdminUser()) ?></td>
+                                <td><?= $block->escapeHtml($item->getEditType()) ?></td>
+                                <td>
+                                    <a href="<?= $block->escapeUrl($block->getDiffViewUrl($item)) ?>">
+                                        <?= $block->escapeHtml(__('View Changes')) ?>
+                                    </a>
+                                    <span class="separator">&nbsp;|&nbsp;</span>
+                                    <a href="<?= $block->escapeUrl($block->getRollbackUrl($item)) ?>"
+                                       onclick="return confirm('<?= $block->escapeHtml(__('Are you sure you want to rollback to this state?')) ?>')">
+                                        <?= $block->escapeHtml(__('Rollback')) ?>
+                                    </a>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            <?php else: ?>
+                <div class="message message-notice">
+                    <span><?= $block->escapeHtml(__('No edit history found for this order.')) ?></span>
+                </div>
+            <?php endif; ?>
+        </div>
+    </div>
+</div>

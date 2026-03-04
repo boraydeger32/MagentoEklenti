@@ -1,0 +1,46 @@
+<?php
+/**
+ * Edit history detail/diff view template
+ *
+ * @var \TurkSab\OrderEditor\Block\Adminhtml\Order\History\DiffView $block
+ */
+?>
+<div class="order-editor-history-detail">
+    <div class="admin__page-section">
+        <div class="admin__page-section-title">
+            <span class="title"><?= $block->escapeHtml(__('Edit Details')) ?></span>
+        </div>
+        <div class="admin__page-section-content">
+            <?php if ($block->hasChanges()): ?>
+                <table class="data-table admin__table-primary">
+                    <thead>
+                        <tr>
+                            <th><?= $block->escapeHtml(__('Field')) ?></th>
+                            <th><?= $block->escapeHtml(__('Before')) ?></th>
+                            <th><?= $block->escapeHtml(__('After')) ?></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($block->getChangedFields() as $field): ?>
+                            <tr class="order-editor-changed">
+                                <td><strong><?= $block->escapeHtml($block->formatFieldName($field['field'])) ?></strong></td>
+                                <td class="order-editor-before"><?= $block->escapeHtml($block->formatValue($field['before'])) ?></td>
+                                <td class="order-editor-after"><?= $block->escapeHtml($block->formatValue($field['after'])) ?></td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            <?php else: ?>
+                <div class="message message-notice">
+                    <span><?= $block->escapeHtml(__('No field changes detected in this edit.')) ?></span>
+                </div>
+            <?php endif; ?>
+
+            <div class="admin__page-actions">
+                <a href="<?= $block->escapeUrl($block->getBackUrl()) ?>" class="action-secondary">
+                    <span><?= $block->escapeHtml(__('Back')) ?></span>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

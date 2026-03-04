@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * TurkSab OrderEditor - Preview Order Changes Layout
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="content">
+            <block class="TurkSab\OrderEditor\Block\Adminhtml\Order\Edit\Preview"
+                   name="turksab_ordereditor_order_preview"
+                   template="TurkSab_OrderEditor::order/edit/preview.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

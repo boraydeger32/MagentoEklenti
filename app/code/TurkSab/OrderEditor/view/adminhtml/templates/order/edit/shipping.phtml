@@ -1,0 +1,63 @@
+<?php
+/**
+ * TurkSab OrderEditor - Shipping Edit Template
+ *
+ * @var \TurkSab\OrderEditor\Block\Adminhtml\Order\Edit\Tab\Shipping $block
+ */
+?>
+<?php $order = $block->getOrder(); ?>
+<div class="turksab-ordereditor-shipping" id="turksab_ordereditor_shipping">
+    <div class="admin__page-section">
+        <div class="admin__page-section-title">
+            <span class="title"><?= $block->escapeHtml(__('Shipping Information')) ?></span>
+        </div>
+        <div class="admin__page-section-content">
+            <fieldset class="admin__fieldset">
+                <div class="admin__field">
+                    <label class="admin__field-label" for="shipping_method">
+                        <span><?= $block->escapeHtml(__('Shipping Method')) ?></span>
+                    </label>
+                    <div class="admin__field-control">
+                        <input type="text" id="shipping_method"
+                               name="shipping[method]"
+                               value="<?= $block->escapeHtmlAttr((string) $block->getShippingMethod()) ?>"
+                               class="admin__control-text"
+                               readonly="readonly" />
+                    </div>
+                </div>
+                <div class="admin__field">
+                    <label class="admin__field-label" for="shipping_description">
+                        <span><?= $block->escapeHtml(__('Shipping Description')) ?></span>
+                    </label>
+                    <div class="admin__field-control">
+                        <input type="text" id="shipping_description"
+                               name="shipping[description]"
+                               value="<?= $block->escapeHtmlAttr((string) $block->getShippingDescription()) ?>"
+                               class="admin__control-text" />
+                    </div>
+                </div>
+                <div class="admin__field">
+                    <label class="admin__field-label" for="shipping_amount">
+                        <span><?= $block->escapeHtml(__('Shipping Amount')) ?></span>
+                    </label>
+                    <div class="admin__field-control">
+                        <input type="text" id="shipping_amount"
+                               name="shipping[amount]"
+                               value="<?= $block->escapeHtmlAttr(number_format($block->getShippingAmount(), 2, '.', '')) ?>"
+                               class="admin__control-text turksab-ordereditor-price-input" />
+                    </div>
+                </div>
+                <div class="admin__field turksab-ordereditor-shipping-current">
+                    <label class="admin__field-label">
+                        <span><?= $block->escapeHtml(__('Current Shipping Cost')) ?></span>
+                    </label>
+                    <div class="admin__field-control">
+                        <span class="admin__field-value">
+                            <?= /* @noEscape */ $block->formatPrice($block->getShippingAmount()) ?>
+                        </span>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</div>

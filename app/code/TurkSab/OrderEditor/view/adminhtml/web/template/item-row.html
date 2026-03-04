@@ -1,0 +1,35 @@
+<!--
+/**
+ * TurkSab OrderEditor - Item Row KnockoutJS Template
+ *
+ * Renders a single order item row with editable fields for quantity and price.
+ */
+-->
+<tr class="turksab-ordereditor-item-row" data-bind="attr: { 'data-item-id': itemId }">
+    <td class="col-product">
+        <span class="turksab-ordereditor-item-name" data-bind="text: name"></span>
+        <div class="turksab-ordereditor-item-sku">
+            <!-- ko text: 'SKU: ' + sku --><!-- /ko -->
+        </div>
+    </td>
+    <td class="col-price">
+        <input type="text"
+               class="turksab-ordereditor-price-input admin__control-text"
+               data-bind="value: price, event: { change: recalculate }, attr: { name: 'items[' + itemId + '][price]' }" />
+    </td>
+    <td class="col-qty">
+        <input type="text"
+               class="turksab-ordereditor-qty-input admin__control-text"
+               data-bind="value: qty, event: { change: recalculate }, attr: { name: 'items[' + itemId + '][qty]' }" />
+    </td>
+    <td class="col-discount">
+        <span data-bind="text: formattedDiscount"></span>
+    </td>
+    <td class="col-subtotal">
+        <span class="turksab-ordereditor-item-subtotal" data-bind="text: formattedSubtotal"></span>
+    </td>
+    <td class="col-actions">
+        <a href="#" class="turksab-ordereditor-remove-item"
+           data-bind="click: $parent.removeItem, i18n: 'Remove'"></a>
+    </td>
+</tr>
