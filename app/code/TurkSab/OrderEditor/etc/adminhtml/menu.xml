@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @copyright Copyright (c) TurkSab (https://turksab.com)
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="TurkSab_OrderEditor::order_edit"
+             title="Order Editor"
+             module="TurkSab_OrderEditor"
+             parent="Magento_Sales::sales_order"
+             action="turksab_ordereditor/order/index"
+             resource="TurkSab_OrderEditor::order_edit"
+             sortOrder="50"/>
+    </menu>
+</config>
