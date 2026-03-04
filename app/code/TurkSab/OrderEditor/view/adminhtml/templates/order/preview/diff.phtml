@@ -1,0 +1,66 @@
+<?php
+/**
+ * Preview/Diff template - shows old vs new totals before committing changes
+ *
+ * @var \TurkSab\OrderEditor\Block\Adminhtml\Order\Edit\Preview $block
+ */
+?>
+<?php if ($block->hasChanges()): ?>
+    <?php $oldTotals = $block->getOldTotals(); ?>
+    <?php $newTotals = $block->getNewTotals(); ?>
+    <div class="order-editor-preview">
+        <div class="admin__page-section">
+            <div class="admin__page-section-title">
+                <span class="title"><?= $block->escapeHtml(__('Preview Changes')) ?></span>
+            </div>
+            <div class="admin__page-section-content">
+                <table class="data-table admin__table-primary">
+                    <thead>
+                        <tr>
+                            <th><?= $block->escapeHtml(__('Total')) ?></th>
+                            <th><?= $block->escapeHtml(__('Before')) ?></th>
+                            <th><?= $block->escapeHtml(__('After')) ?></th>
+                            <th><?= $block->escapeHtml(__('Difference')) ?></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($oldTotals as $key => $oldValue): ?>
+                            <?php
+                                $newValue = $newTotals[$key] ?? $oldValue;
+                                $diff = $newValue - $oldValue;
+                                $changed = abs($diff) > 0.0001;
+                                $label = ucwords(str_replace('_', ' ', $key));
+                            ?>
+                            <tr class="<?= $changed ? 'order-editor-changed' : '' ?>">
+                                <td><?= $block->escapeHtml(__($label)) ?></td>
+                                <td><?= /* @noEscape */ $block->formatPrice($oldValue) ?></td>
+                                <td><?= /* @noEscape */ $block->formatPrice($newValue) ?></td>
+                                <td class="<?= $diff > 0 ? 'order-editor-increase' : ($diff < 0 ? 'order-editor-decrease' : '') ?>">
+                                    <?php if ($changed): ?>
+                                        <?= $diff > 0 ? '+' : '' ?><?= /* @noEscape */ $block->formatPrice($diff) ?>
+                                    <?php else: ?>
+                                        &mdash;
+                                    <?php endif; ?>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+
+                <div class="order-editor-preview-actions admin__page-actions">
+                    <button type="button" class="action-secondary" onclick="window.location='<?= $block->escapeUrl($block->getCancelUrl()) ?>'">
+                        <span><?= $block->escapeHtml(__('Cancel')) ?></span>
+                    </button>
+                    <button type="button" class="action-primary" onclick="window.location='<?= $block->escapeUrl($block->getConfirmUrl()) ?>'">
+                        <span><?= $block->escapeHtml(__('Confirm Changes')) ?></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+<?php else: ?>
+    <div class="message message-notice">
+        <span><?= $block->escapeHtml(__('No changes detected.')) ?></span>
+        <a href="<?= $block->escapeUrl($block->getBackUrl()) ?>"><?= $block->escapeHtml(__('Back to Order')) ?></a>
+    </div>
+<?php endif; ?>
