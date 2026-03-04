@@ -1,0 +1,42 @@
+<!--
+/**
+ * TurkSab OrderEditor - Diff Panel KnockoutJS Template
+ *
+ * Displays a visual comparison of changes between original and modified order data.
+ */
+-->
+<div class="turksab-ordereditor-diff-container" data-bind="visible: hasDiff()">
+    <div class="turksab-diff-header">
+        <h3 data-bind="i18n: 'Order Changes Summary'"></h3>
+    </div>
+
+    <!-- ko foreach: sections -->
+    <div class="turksab-diff-section">
+        <div class="turksab-diff-section-header" data-bind="text: label"></div>
+
+        <!-- ko foreach: changes -->
+        <div data-bind="css: diffClass">
+            <span class="turksab-diff-field" data-bind="text: field"></span>:
+            <!-- ko if: type === 'modified' -->
+            <span class="turksab-diff-old" data-bind="text: oldValue"></span>
+            &rarr;
+            <span class="turksab-diff-new" data-bind="text: newValue"></span>
+            <!-- /ko -->
+            <!-- ko if: type === 'added' -->
+            <span class="turksab-diff-new" data-bind="text: newValue"></span>
+            <!-- /ko -->
+            <!-- ko if: type === 'removed' -->
+            <span class="turksab-diff-old" data-bind="text: oldValue"></span>
+            <!-- /ko -->
+        </div>
+        <!-- /ko -->
+    </div>
+    <!-- /ko -->
+
+    <!-- ko if: totalChanges() > 0 -->
+    <div class="turksab-diff-summary">
+        <span data-bind="i18n: 'Total changes'"></span>:
+        <strong data-bind="text: totalChanges()"></strong>
+    </div>
+    <!-- /ko -->
+</div>
